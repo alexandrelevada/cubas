@@ -17,3 +17,7 @@ classifiers) and stratified sampling for six; its advantage vanishes above
 about 40\%, where uncertainty sampling leads. Casting a sequential variant as
 greedy maximisation of a submodular coverage function, we explain with
 a-posteriori certificates why its fast surrogate underperforms.
+
+## To reproduce the results of the paper
+
+run CuBAS_v2 --group all --reps 20 --classifier knn logreg mlp rf svm nb tree --methods random stratified entropy kcenter cubas_strat_prop cubas_strat_prop_clean cubas_seq cubas_seq_nms
