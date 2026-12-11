@@ -1,2 +1,19 @@
-# CuBAS: Information Geometric Curvature-Based Adaptive Sampling for Supervised Classification
-The informativeness of a training set is as consequential as its size, yet most sampling strategies remain agnostic to the intrinsic geometry of the data distribution. We address this gap by introducing CuBAS (Curvature-Based Adaptive Sampling), an information-geometric framework for adaptive data selection in supervised classification, grounded in the q-state Potts Markov random field (MRF) model. The central insight is that a labeled dataset can be viewed as a statistical manifold, on which local curvature, estimated via the ratio of second- to first-order observed Fisher information, faithfully encodes the geometric complexity of the underlying data distribution. Concretely, we construct a k-nearest-neighbor graph over the labeled data and derive a closed-form curvature score at each vertex from the Potts sufficient statistics, avoiding costly eigendecompositions or kernel density estimates. This curvature signal naturally partitions the graph into two complementary regimes: low-curvature regions, corresponding to smooth, homogeneous clusters that are efficiently represented by a small number of prototypical samples, and high-curvature regions, concentrated around decision boundaries and topologically complex structures that are disproportionately informative for classification. By selecting nodes from both regimes in a principled, geometry-aware manner, CuBAS constructs compact yet maximally informative training subsets. Extensive empirical evaluation across 30 benchmark datasets, spanning tabular, image, and biological domains, demonstrates consistent and statistically significant improvements in classification accuracy over random sampling and uncertainty-based baselines, across a wide range of labeling budgets and classifier architectures. Our method is computationally efficient (linear in the number of edges of the k-NN graph), theoretically grounded in the differential geometry of statistical manifolds, and directly interpretable in terms of the local shape operator of the data manifold. CuBAS thus offers a principled, scalable, and geometry-aware alternative to heuristic sampling for supervised learning.
+# CuBAS: Curvature-Based Adaptive Sampling
+When only a small fraction of a labeled pool can be used for training, which
+examples should be kept? We study this question through a local statistical
+model of label agreement: a $q$-state Potts field on the $k$-nearest-neighbor
+graph, fitted by pseudo-likelihood. We prove that the ratio between its two
+local Fisher quantities, the squared score and the log-likelihood curvature, is
+a node-level Rao score statistic; it reduces exactly to the $k$-NN vote margin
+for two classes and separates homogeneous from out-voted vertices exponentially
+fast in general. The analysis yields CuBAS, a model-free selection rule whose
+three ingredients are formally justified: curvature strata, a $\beta$-free
+filter for probable label errors, and class-stratified allocation, whose
+variance advantage decays as $(1-f)/f$ with the budget fraction $f$. On 60
+OpenML datasets and seven classifiers, CuBAS is the best of eight methods at a
+10\% budget for every classifier (mean rank 2.94), beating entropy-based
+uncertainty sampling by up to 2.6 percentage points (significant for five
+classifiers) and stratified sampling for six; its advantage vanishes above
+about 40\%, where uncertainty sampling leads. Casting a sequential variant as
+greedy maximisation of a submodular coverage function, we explain with
+a-posteriori certificates why its fast surrogate underperforms.
